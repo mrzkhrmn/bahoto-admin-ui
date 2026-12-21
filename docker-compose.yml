@@ -1,0 +1,11 @@
+services:
+  admin:
+    build:
+      context: .
+      args:
+        VITE_API_BASE_URL: https://api.baharoto.net
+    container_name: bahoto_admin
+    ports:
+      # Yalnızca sunucudaki nginx erişir (admin.baharoto.net -> 127.0.0.1:8082)
+      - "127.0.0.1:8082:80"
+    restart: unless-stopped
